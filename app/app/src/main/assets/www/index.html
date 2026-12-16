@@ -110,7 +110,7 @@
 const STR = {
   zh: {
     tagline: "零知识方程证明 · 证明你知道解，但不透露它",
-    prove_h: "生成证明", prove_d: "输入方程和你知道的解（witness），生成零知识证明。解只参与本机计算，永远不会进入证明内容。",
+    prove_h: "生成证明", prove_d: "输入方程和你知道的解（witness），生成零知识证明。解只参与本机计算，永远不会进入证明内容。支持范围：|x| ≤ 5 的解；根在此范围外的方程无法证明。",
     eq_l: "方程", wit_l: "解（保密）", btnProve: "生成证明",
     dec_l: "小数位数", btnSolve: "查看方程的解",
     solve_h: "数值求解，最多显示 5 个解（默认 8 位小数）。点击解可填入上方的解输入框，再设精确度生成证明。",
@@ -127,7 +127,7 @@ const STR = {
   },
   en: {
     tagline: "Zero-knowledge proofs for equations · prove you know x, without revealing it",
-    prove_h: "Prove", prove_d: "Enter an equation and the solution (witness) you know. The witness only takes part in local computation and never enters the proof.",
+    prove_h: "Prove", prove_d: "Enter an equation and the solution (witness) you know. The witness only takes part in local computation and never enters the proof. Supported range: roots with |x| ≤ 5; equations whose roots lie outside this range cannot be proved.",
     eq_l: "Equation", wit_l: "Witness (secret)", btnProve: "Generate proof",
     dec_l: "Decimals", btnSolve: "Find roots",
     solve_h: "Numerically solve; shows up to 5 roots (8 decimals by default). Tap a root to fill the witness field above, then set precision and prove.",
