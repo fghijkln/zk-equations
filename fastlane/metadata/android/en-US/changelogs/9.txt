@@ -1,0 +1,1 @@
+Fix "Copy proof" (now uses the native clipboard and reports failure honestly); state that integer equations are proved modulo the curve order; correct the |x| ≤ 5 range wording (it limits Find roots only); follow the system language and remember the language choice.

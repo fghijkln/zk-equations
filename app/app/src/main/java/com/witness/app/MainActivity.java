@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
-        wv.addJavascriptInterface(new ZkBridge(), "WitnessApi");
+        wv.addJavascriptInterface(new ZkBridge(this), "WitnessApi");
         wv.setWebViewClient(new WebViewClient());
         wv.loadUrl("file:///android_asset/www/index.html");
     }

@@ -110,40 +110,58 @@
 const STR = {
   zh: {
     tagline: "零知识方程证明 · 证明你知道解，但不透露它",
-    prove_h: "生成证明", prove_d: "输入方程和你知道的解（witness），生成零知识证明。解只参与本机计算，永远不会进入证明内容。支持范围：|x| ≤ 5 的解；根在此范围外的方程无法证明。",
+    prove_h: "生成证明", prove_d: "输入方程和你知道的解（witness），生成零知识证明。解只参与本机计算，永远不会进入证明内容。整数方程证明的是方程在模曲线阶（标量域）意义下成立，不等同于在整数上成立；含小数或超越函数的方程带范围与精度检查。「查看方程的解」只搜索 |x| ≤ 5。",
     eq_l: "方程", wit_l: "解（保密）", btnProve: "生成证明",
     dec_l: "小数位数", btnSolve: "查看方程的解",
-    solve_h: "数值求解，最多显示 5 个解（默认 8 位小数）。点击解可填入上方的解输入框，再设精确度生成证明。",
-    noRoots: "在有意义区间内未找到实数解",
+    solve_h: "数值求解，只搜索 |x| ≤ 5，最多显示 5 个解（默认 8 位小数）。点击解可填入上方的解输入框，再设精确度生成证明。",
+    noRoots: "在 |x| ≤ 5 内未找到实数解",
     rootN: "解",
     prec_l: "精确度分母 k", prec_h: "最终精度为 1/(k×10⁴)。严格含义：你知道的数与方程精确根相差小于此值，否则拒绝生成证明。含小数或超越函数（sin/cos/exp/ln，Chebyshev 逼近多项式）的方程需要填此项；小数最多 12 位。",
     prec_l2: "精确度分母 k", prec_h2: "最终精度为 1/(k×10⁴)（留空则按证明中记录的 k 验证）。",
-    verify_h: "验证证明", verify_d: "任何人拿到方程和证明，都能确认方程成立——但无法得知解是多少。",
+    verify_h: "验证证明", verify_d: "任何人拿到方程和证明，都能确认证明对所声明的命题有效——整数方程为模曲线阶意义下成立，含小数或超越函数的方程为精度范围内成立——但无法得知解是多少。",
     proof_l: "证明（JSON）", btnVerify: "验证",
     working: "计算中…", copy: "复制证明",
     pass: "✓ 验证通过", fail: "✗ 验证不通过",
-    copied: "已复制", footer: "Bulletproofs 算术电路证明 · 纯 Python 实现，无需可信设置<br>学习级实现：数学真实，未经审计，请勿用于保护真实资产",
+    copied: "已复制", copyFail: "复制失败，请长按文本手动复制", footer: "Bulletproofs 算术电路证明 · 纯 Python 实现，无需可信设置<br>学习级实现：数学真实，未经审计，请勿用于保护真实资产",
     errApi: "桥接不可用"
   },
   en: {
     tagline: "Zero-knowledge proofs for equations · prove you know x, without revealing it",
-    prove_h: "Prove", prove_d: "Enter an equation and the solution (witness) you know. The witness only takes part in local computation and never enters the proof. Supported range: roots with |x| ≤ 5; equations whose roots lie outside this range cannot be proved.",
+    prove_h: "Prove", prove_d: "Enter an equation and the solution (witness) you know. The witness only takes part in local computation and never enters the proof. For integer equations, what is proved is that the equation holds modulo the curve order (in the scalar field), which is not the same as holding over the integers; equations with decimals or transcendental functions carry range and precision checks. \"Find roots\" only searches |x| ≤ 5.",
     eq_l: "Equation", wit_l: "Witness (secret)", btnProve: "Generate proof",
     dec_l: "Decimals", btnSolve: "Find roots",
-    solve_h: "Numerically solve; shows up to 5 roots (8 decimals by default). Tap a root to fill the witness field above, then set precision and prove.",
-    noRoots: "No real roots found in the meaningful interval",
+    solve_h: "Numerically solve within |x| ≤ 5; shows up to 5 roots (8 decimals by default). Tap a root to fill the witness field above, then set precision and prove.",
+    noRoots: "No real roots found in |x| ≤ 5",
     rootN: "Root",
     prec_l: "Precision denominator k", prec_h: "Final precision is 1/(k×10⁴). Strict meaning: the number you know differs from the exact root by less than this, otherwise proving is refused. Required for equations with decimals or transcendental functions (sin/cos/exp/ln, Chebyshev approximation polynomials); decimals support 12 places.",
     prec_l2: "Precision denominator k", prec_h2: "Final precision is 1/(k×10⁴) (leave empty to use the k stored in the proof).",
-    verify_h: "Verify", verify_d: "Anyone with the equation and the proof can confirm it holds — without learning the witness.",
+    verify_h: "Verify", verify_d: "Anyone with the equation and the proof can confirm the proof is valid for the stated proposition — for integer equations, that it holds modulo the curve order; for equations with decimals or transcendental functions, that it holds within the stated precision — without learning the witness.",
     proof_l: "Proof (JSON)", btnVerify: "Verify",
     working: "Computing…", copy: "Copy proof",
     pass: "✓ VALID", fail: "✗ INVALID",
-    copied: "Copied", footer: "Bulletproofs arithmetic-circuit proofs · pure Python, no trusted setup<br>Learning-grade: real math, not audited — do not protect real assets with it",
+    copied: "Copied", copyFail: "Copy failed — long-press the text to copy it manually", footer: "Bulletproofs arithmetic-circuit proofs · pure Python, no trusted setup<br>Learning-grade: real math, not audited — do not protect real assets with it",
     errApi: "Bridge unavailable"
   }
 };
-let lang = "zh";
+function savedLang() {
+  try {
+    if (window.WitnessApi && WitnessApi.getLang) {
+      const v = WitnessApi.getLang();
+      if (v === "zh" || v === "en") return v;
+    }
+  } catch (e) {}
+  try {
+    const v = localStorage.getItem("witness-lang");
+    if (v === "zh" || v === "en") return v;
+  } catch (e) {}
+  return null;
+}
+function persistLang() {
+  try { if (window.WitnessApi && WitnessApi.setLang) WitnessApi.setLang(lang); } catch (e) {}
+  try { localStorage.setItem("witness-lang", lang); } catch (e) {}
+}
+let lang = savedLang() ||
+  ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
 function applyLang() {
   const t = STR[lang];
   document.documentElement.lang = lang === "zh" ? "zh" : "en";
@@ -157,7 +175,7 @@ function applyLang() {
   document.getElementById("lang").textContent = lang === "zh" ? "EN" : "中文";
 }
 document.getElementById("lang").onclick = () => {
-  lang = lang === "zh" ? "en" : "zh"; applyLang();
+  lang = lang === "zh" ? "en" : "zh"; persistLang(); applyLang();
 };
 
 function api() {
@@ -233,8 +251,9 @@ document.getElementById("btnProve").onclick = () => {
           '<button class="ghost" id="btnCopy">' + STR[lang].copy + '</button>';
         document.getElementById("proofJson").value = pj;
         document.getElementById("btnCopy").onclick = (e) => {
-          navigator.clipboard.writeText(pj).catch(() => {});
-          e.target.textContent = STR[lang].copied;
+          let ok = false;
+          try { ok = api().copyToClipboard(pj) === "ok"; } catch (err) {}
+          e.target.textContent = ok ? STR[lang].copied : STR[lang].copyFail;
         };
       } else {
         out.innerHTML = '<div class="err">' + escapeHtml(r.error) + '</div>';
